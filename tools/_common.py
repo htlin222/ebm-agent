@@ -49,9 +49,15 @@ def load_dotenv(path: Path | None = None) -> None:
 HttpGet = Callable[[str, dict[str, str]], bytes]
 
 
-def http_get(url: str, params: dict[str, str], timeout: float = 30.0) -> bytes:
+def http_get(
+    url: str,
+    params: dict[str, str],
+    headers: dict[str, str] | None = None,
+    timeout: float = 30.0,
+) -> bytes:
+    """GET；錯誤訊息只含不帶 query 的 url，避免把金鑰類參數寫進 log。"""
     full = f"{url}?{urllib.parse.urlencode(params)}" if params else url
-    req = urllib.request.Request(full, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(full, headers={"User-Agent": USER_AGENT, **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return resp.read()

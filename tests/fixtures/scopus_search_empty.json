@@ -1,0 +1,9 @@
+{
+  "_note": "合成 fixture：Scopus 0 筆時 entry 內含 error 物件（Elsevier 慣例），待以錄製回應取代。",
+  "search-results": {
+    "opensearch:totalResults": "0",
+    "opensearch:startIndex": "0",
+    "opensearch:itemsPerPage": "0",
+    "entry": [{"@_fa": "true", "error": "Result set was empty"}]
+  }
+}

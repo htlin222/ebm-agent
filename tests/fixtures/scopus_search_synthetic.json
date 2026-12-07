@@ -1,0 +1,48 @@
+{
+  "_note": "合成 fixture：結構依 Elsevier 官方範例 https://dev.elsevier.com/payloads/search/scopusSearchResp.json，書目資料取自 EMPA-REG OUTCOME（NEJM 2015）。scopus_id/eid 為虛構值。取得 SCOPUS_API_KEY 後應以錄製回應取代。",
+  "search-results": {
+    "opensearch:totalResults": "3",
+    "opensearch:startIndex": "0",
+    "opensearch:itemsPerPage": "3",
+    "opensearch:Query": {"@role": "request", "@searchTerms": "TITLE-ABS-KEY(empagliflozin AND cardiovascular)", "@startPage": "0"},
+    "entry": [
+      {
+        "@_fa": "true",
+        "dc:identifier": "SCOPUS_ID:90000000001",
+        "eid": "2-s2.0-90000000001",
+        "dc:title": "Empagliflozin, Cardiovascular Outcomes, and Mortality in Type 2 Diabetes",
+        "dc:creator": "Zinman B.",
+        "prism:publicationName": "New England Journal of Medicine",
+        "prism:coverDate": "2015-11-26",
+        "prism:doi": "10.1056/NEJMoa1504720",
+        "pubmed-id": "26378978",
+        "citedby-count": "9999",
+        "subtypeDescription": "Article",
+        "dc:description": "SHOULD NEVER BE KEPT: abstract text from COMPLETE view"
+      },
+      {
+        "@_fa": "true",
+        "dc:identifier": "SCOPUS_ID:90000000002",
+        "eid": "2-s2.0-90000000002",
+        "dc:title": "A record with DOI but no PubMed ID",
+        "dc:creator": "Doe J.",
+        "prism:publicationName": "Example Journal",
+        "prism:coverDate": "2020-01-01",
+        "prism:doi": "10.1000/example.doi",
+        "citedby-count": "3",
+        "subtypeDescription": "Article"
+      },
+      {
+        "@_fa": "true",
+        "dc:identifier": "SCOPUS_ID:90000000003",
+        "eid": "2-s2.0-90000000003",
+        "dc:title": "A conference abstract without DOI or PubMed ID",
+        "dc:creator": "Roe R.",
+        "prism:publicationName": "Example Congress Proceedings",
+        "prism:coverDate": "2021-06-01",
+        "citedby-count": "0",
+        "subtypeDescription": "Conference Paper"
+      }
+    ]
+  }
+}

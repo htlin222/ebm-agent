@@ -15,6 +15,8 @@
   C5 免責聲明：必須包含 SOUL.md §6 固定免責聲明。
   C6 無直接醫囑：不得出現「請給予／請開立 … mg」等句型。
   C7 無殘留 PHI：輸出再過一次 phi_scrubber，不得偵測到識別子。
+  C8 NLM 來源標示：引用任何 PMID 時，必須包含 SOUL.md §7 資料來源聲明
+     （NLM 資料條款要求 "Courtesy of the U.S. National Library of Medicine"）。
 
 豁免（刻意保守，皆列於 report.exempt_rules 供審計）：
   西元年份（1900–2100）、"95%"（信賴區間標示）、「每 100 / 1000 人」的分母、
@@ -45,6 +47,7 @@ from tools.session import DEFAULT_STATE, load
 
 TOOL = "verify_output"
 DISCLAIMER = "本內容為實證文獻整理之決策輔助資訊，不構成醫療建議或醫囑。"
+NLM_ATTRIBUTION = "Courtesy of the U.S. National Library of Medicine"
 
 PMID_RE = re.compile(r"PMID\s*[:：]?\s*(\d{1,9})", re.I)
 NCT_RE = re.compile(r"\bNCT\d{8}\b", re.I)
@@ -237,6 +240,10 @@ def verify(markdown: str, state: dict) -> dict:
     # C5 免責聲明
     if DISCLAIMER not in markdown:
         v("C5_disclaimer", "缺少 SOUL.md §6 固定免責聲明")
+
+    # C8 NLM 來源標示
+    if cited_pmids and NLM_ATTRIBUTION not in markdown:
+        v("C8_nlm_attribution", "引用了 PubMed 文獻，但缺少 SOUL.md §7 資料來源聲明")
 
     # C6 直接醫囑
     for m in ORDER_RE.finditer(markdown):

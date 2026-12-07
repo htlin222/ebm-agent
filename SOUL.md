@@ -59,3 +59,18 @@
 
 > 本內容為實證文獻整理之決策輔助資訊，不構成醫療建議或醫囑。
 > 臨床決策應由具執照之醫療人員依病人個別狀況判斷。
+
+## 7. 資料來源聲明（引用任何 PMID 時必附，置於 §6 免責聲明之前）
+
+> 文獻書目與摘要資料：Courtesy of the U.S. National Library of Medicine（PubMed）。試驗登錄資料來自 ClinicalTrials.gov。
+> 本內容反映檢索當下的資料，可能不是 NLM 最新版本；NLM 與 NCBI 未審閱或背書本工具及其內容。
+> NCBI 免責與版權聲明：https://www.ncbi.nlm.nih.gov/home/about/policies/
+
+若檢索有用到 Scopus，另加一行：
+
+> 部分文獻經 Scopus（Elsevier）檢索發現；書目與摘要內容取自 PubMed。
+
+依據 NCBI 網站政策（須讓使用者看到 Disclaimer 與 Copyright notice）與 NLM 資料條款
+（須標示 "Courtesy of the U.S. National Library of Medicine"、不得暗示 NLM 背書、
+轉散布時須說明資料可能非最新）。`verify_output` C8 會檢查此聲明。
+本段刻意不放日期等數字，避免觸發 C3 數字追溯檢查；檢索日期記錄在 `session_state.json`。
