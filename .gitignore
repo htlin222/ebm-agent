@@ -1,0 +1,33 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Secrets (NCBI_API_KEY 等)
+.env
+.env.*
+!.env.example
+
+# 執行期狀態：單次 session 可能含臨床情境，不進版控
+memory/session_state.json
+memory/sessions/
+
+# 任何疑似真實病歷的資料
+data/phi/
+*.phi.*
+
+# 課程素材與雜項
+*.pdf
+test.txt
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
