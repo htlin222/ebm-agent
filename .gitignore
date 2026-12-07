@@ -18,6 +18,8 @@ build/
 # 執行期狀態：單次 session 可能含臨床情境，不進版控
 memory/session_state.json
 memory/sessions/
+# 每次產出的醫師版／病人版報告（含個別病人情境）
+reports/
 
 # 任何疑似真實病歷的資料
 data/phi/

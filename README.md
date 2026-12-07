@@ -22,7 +22,7 @@ ebm-agent/
 │   ├── 1_ask.md            # PICO、問題類型路由、PubMed / CT.gov 檢索式 🛑 中斷點
 │   ├── 2_acquire.md        # 檢索、初篩（map-reduce）、去重與 NCT 連結 🛑 中斷點
 │   ├── 3_appraise.md       # 依設計載入檢核表、逐字佐證、GRADE
-│   ├── 4_apply.md          # 個人化絕對效果、醫師版報告 + SDM 衛教、verify 護欄
+│   ├── 4_apply.md          # 個人化絕對效果；醫師版 clinician.md 與病人版 patient.md 兩份報告、各自過護欄
 │   ├── 5_assess.md         # 流程自評、交付前複驗、知識庫寫入（TTL）
 │   └── checklists/         # rob2 / quadas2 / quips / robins / amstar2
 ├── tools/                  # 確定性 CLI（stdout JSON、stderr log、exit 0/1/2/3）
@@ -32,7 +32,7 @@ ebm-agent/
 │   ├── stats_calc.py       # ARR/RRR/NNT(CI)/RR/OR、Sens/Spec/LR、事後機率、個人化 NNT
 │   ├── phi_scrubber.py     # 規則式去識別化（台灣格式：身分證、民國日期…）
 │   ├── session.py          # session_state.json 唯一寫入者：5A 順序、中斷點、來源登記
-│   └── verify_output.py    # 防幻覺硬護欄 C1–C8（引用、數字、標註、免責、醫囑、PHI、NLM 來源標示）
+│   └── verify_output.py    # 防幻覺硬護欄 C1–C9（引用、數字、標註、免責、醫囑、PHI、NLM 來源標示、病人版白話）
 ├── memory/
 │   ├── session_state.json  # 單次查詢狀態機（執行期產生，不進版控）
 │   └── knowledge_base.md   # 跨次累積的臨床實證摘要（含 review_by TTL）
@@ -52,7 +52,7 @@ ebm-agent/
 *   **文獻顆粒度：** ✅ `[已決定 2026-12-07]` MVP 僅抓 PubMed Abstract（輸出標註 `abstract only`）；`pubmed_client.py` 預留全文介面，第二階段再接 PMC OA XML。
 *   **資料源邊界：** ✅ `[已決定 2026-12-07]` PubMed + ClinicalTrials.gov（API v2，新增 `tools/ctgov_client.py`）。專科學會指引（NCCN / ESMO）暫不納入。
     *   ✅ `[已決定 2026-12-07]` 加入 Scopus，但**僅作檢索輔助**（`tools/scopus_client.py`）：不取摘要、不可直接成為引用來源，必須對回 PubMed PMID；不寫入長期知識庫。理由：Elsevier API Service Agreement §2.4 限制 Scopus 資料接入 AI 系統（含 RAG、快取）與長期保存。
-*   **防幻覺硬護欄：** ✅ `[已實作 2026-12-07]` `tools/verify_output.py`（C1–C8）＋ `session.py`（候選清單與評讀佐證必須對回已抓取原文）。必須透過 Python 腳本強制比對，確保 Agent 輸出的每一個 `PMID` 與數據皆存在於 `tools/pubmed_client.py` 抓回的原始資料中，查無資料時觸發強制退場機制。
+*   **防幻覺硬護欄：** ✅ `[已實作 2026-12-07]` `tools/verify_output.py`（C1–C9）＋ `session.py`（候選清單與評讀佐證必須對回已抓取原文）。必須透過 Python 腳本強制比對，確保 Agent 輸出的每一個 `PMID` 與數據皆存在於 `tools/pubmed_client.py` 抓回的原始資料中，查無資料時觸發強制退場機制。
 
 ### 3.2 臨床推理與評讀引擎 (Clinical Reasoning & Appraisal)
 *   **問題類型路由：** ✅ `[已實作 2026-12-07]` `1_ask` 判定 `question_type`，`3_appraise` 依研究設計載入 `checklists/`。需自動辨識臨床問題屬於「治療（Therapy）」、「診斷（Diagnosis）」、「預後（Prognosis）」或「病因（Etiology）」，並動態掛載對應的評讀標準。

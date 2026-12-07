@@ -112,6 +112,8 @@ def set_step(state: dict, step: str, output: dict) -> dict:
         _validate_acquire(state, output)
     if step == "appraise":
         _validate_appraise(state, output)
+    if step == "apply":
+        output = _validate_apply(state, output)
     status = "pending_review" if step in BREAKPOINTS else "done"
     state["steps"][step] = {"status": status, "output": output, "updated_at": _now()}
     # 上游改動 → 下游全部作廢，避免用舊確認放行新內容
@@ -135,6 +137,24 @@ def _validate_acquire(state: dict, output: dict) -> None:
             raise ValueError(f"候選項目缺 pmid 或 nct_id：{c}")
     if unknown:
         raise GuardrailError(f"候選清單含未經工具抓取的來源：{unknown}")
+
+
+def _validate_apply(state: dict, output: dict) -> dict:
+    """醫師版與病人版兩份報告都要有，且各自以對應 audience 通過 verify_output。"""
+    from tools import verify_output  # 延遲 import：verify_output 也 import session
+
+    reports = output.get("reports") or {}
+    missing = [a for a in verify_output.AUDIENCES if not (reports.get(a) or {}).get("markdown")]
+    if missing:
+        raise ValueError(f"apply 輸出缺少報告：{missing}（需 reports.clinician、reports.patient）")
+    results = {
+        a: verify_output.verify(reports[a]["markdown"], state, a) for a in verify_output.AUDIENCES
+    }
+    failed = {a: r["violations"] for a, r in results.items() if not r["ok"]}
+    if failed:
+        detail = "；".join(f"{a}: {[v['check'] for v in vs]}" for a, vs in failed.items())
+        raise GuardrailError(f"報告未通過護欄 {detail}")
+    return {**output, "verify": results}
 
 
 def _norm(s: str) -> str:

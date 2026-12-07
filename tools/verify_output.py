@@ -17,6 +17,9 @@
   C7 無殘留 PHI：輸出再過一次 phi_scrubber，不得偵測到識別子。
   C8 NLM 來源標示：引用任何 PMID 時，必須包含 SOUL.md §7 資料來源聲明
      （NLM 資料條款要求 "Courtesy of the U.S. National Library of Medicine"）。
+  C9 病人版白話（僅 --audience patient）：不得出現文獻編號（PMID / NCT）與專業統計術語
+     （hazard ratio、HR、CI、GRADE、NNT、p 值…）；引用與統計細節放醫師版。
+     病人版不引用來源，因此依 C3 規則，數字只能來自 stats_calc 結果或臨床問題本身。
 
 豁免（刻意保守，皆列於 report.exempt_rules 供審計）：
   西元年份（1900–2100）、"95%"（信賴區間標示）、「每 100 / 1000 人」的分母、
@@ -25,7 +28,7 @@
 已知限制：小整數（如 1、2、3）容易在來源中「碰巧」出現，C3 對它們的保護力較弱。
 
 CLI：
-    verify_output.py report.md [--state memory/session_state.json]
+    verify_output.py report.md [--state memory/session_state.json] [--audience clinician|patient]
     cat report.md | verify_output.py -
 """
 
@@ -48,6 +51,13 @@ from tools.session import DEFAULT_STATE, load
 TOOL = "verify_output"
 DISCLAIMER = "本內容為實證文獻整理之決策輔助資訊，不構成醫療建議或醫囑。"
 NLM_ATTRIBUTION = "Courtesy of the U.S. National Library of Medicine"
+AUDIENCES = ("clinician", "patient")
+PATIENT_JARGON_RE = re.compile(
+    r"hazard ratio|odds ratio|relative risk|confidence interval|信賴區間|統計顯著|"
+    r"(?<![A-Za-z])(?:HR|OR|RR|ARR|RRR|NNT|NNH|CI|GRADE)(?![A-Za-z])|"
+    r"\bp\s*[<>=≤≥]|p\s*值",
+    re.I,
+)
 
 PMID_RE = re.compile(r"PMID\s*[:：]?\s*(\d{1,9})", re.I)
 NCT_RE = re.compile(r"\bNCT\d{8}\b", re.I)
@@ -175,7 +185,7 @@ def _source_text(state: dict, ref: str) -> list[Decimal]:
     return _numbers_in(a.get("title", "")) + _numbers_in(a.get("abstract", ""))
 
 
-def verify(markdown: str, state: dict) -> dict:
+def verify(markdown: str, state: dict, audience: str = "clinician") -> dict:
     violations: list[dict] = []
     src = state["sources"]
 
@@ -241,6 +251,16 @@ def verify(markdown: str, state: dict) -> dict:
     if DISCLAIMER not in markdown:
         v("C5_disclaimer", "缺少 SOUL.md §6 固定免責聲明")
 
+    # C9 病人版白話
+    if audience not in AUDIENCES:
+        raise ValueError(f"audience 必須為 {AUDIENCES}，收到 {audience}")
+    if audience == "patient":
+        if cited_pmids or cited_ncts:
+            v("C9_patient_plain_language", "病人版不放文獻編號（PMID / NCT），引用請見醫師版")
+        for m in PATIENT_JARGON_RE.finditer(markdown):
+            line = markdown[: m.start()].count("\n") + 1
+            v("C9_patient_plain_language", f"病人版出現專業術語「{m.group(0)}」", line)
+
     # C8 NLM 來源標示
     if cited_pmids and NLM_ATTRIBUTION not in markdown:
         v("C8_nlm_attribution", "引用了 PubMed 文獻，但缺少 SOUL.md §7 資料來源聲明")
@@ -273,6 +293,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog=TOOL, description="防幻覺輸出驗證")
     ap.add_argument("report", help="Markdown 檔路徑，或 - 代表 stdin")
     ap.add_argument("--state", type=Path, default=DEFAULT_STATE)
+    ap.add_argument("--audience", choices=AUDIENCES, default="clinician")
     args = ap.parse_args(argv)
     try:
         md = (
@@ -284,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, json.JSONDecodeError) as e:
         log(TOOL, str(e))
         return EXIT_USAGE
-    report = verify(md, state)
+    report = verify(md, state, args.audience)
     emit(report)
     if not report["ok"]:
         log(TOOL, f"護欄攔截：{len(report['violations'])} 項違規，流程中止")
