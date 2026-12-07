@@ -1,0 +1,1222 @@
+{
+ "protocolSection": {
+  "identificationModule": {
+   "nctId": "NCT01131676",
+   "orgStudyIdInfo": {
+    "id": "1245.25"
+   },
+   "secondaryIdInfos": [
+    {
+     "id": "2009-016178-33",
+     "type": "EUDRACT_NUMBER",
+     "domain": "EudraCT"
+    }
+   ],
+   "organization": {
+    "fullName": "Boehringer Ingelheim",
+    "class": "INDUSTRY"
+   },
+   "briefTitle": "BI 10773 (Empagliflozin) Cardiovascular Outcome Event Trial in Type 2 Diabetes Mellitus Patients (EMPA-REG OUTCOME).",
+   "officialTitle": "A Phase III, Multicentre, International, Randomised, Parallel Group, Double Blind Cardiovascular Safety Study of BI 10773 (10 mg and 25 mg Administered Orally Once Daily) Compared to Usual Care in Type 2 Diabetes Mellitus Patients With Increased Cardiovascular Risk"
+  },
+  "statusModule": {
+   "statusVerifiedDate": "2016-04",
+   "overallStatus": "COMPLETED",
+   "expandedAccessInfo": {
+    "hasExpandedAccess": false
+   },
+   "startDateStruct": {
+    "date": "2010-07"
+   },
+   "primaryCompletionDateStruct": {
+    "date": "2015-04",
+    "type": "ACTUAL"
+   },
+   "completionDateStruct": {
+    "date": "2015-04",
+    "type": "ACTUAL"
+   },
+   "studyFirstSubmitDate": "2010-05-26",
+   "studyFirstSubmitQcDate": "2010-05-26",
+   "studyFirstPostDateStruct": {
+    "date": "2010-05-27",
+    "type": "ESTIMATED"
+   },
+   "resultsFirstSubmitDate": "2016-04-07",
+   "resultsFirstSubmitQcDate": "2016-04-07",
+   "resultsFirstPostDateStruct": {
+    "date": "2016-05-16",
+    "type": "ESTIMATED"
+   },
+   "lastUpdateSubmitDate": "2016-04-07",
+   "lastUpdatePostDateStruct": {
+    "date": "2016-05-16",
+    "type": "ESTIMATED"
+   }
+  },
+  "sponsorCollaboratorsModule": {
+   "responsibleParty": {
+    "type": "SPONSOR"
+   },
+   "leadSponsor": {
+    "name": "Boehringer Ingelheim",
+    "class": "INDUSTRY"
+   },
+   "collaborators": [
+    {
+     "name": "Eli Lilly and Company",
+     "class": "INDUSTRY"
+    }
+   ]
+  },
+  "descriptionModule": {
+   "briefSummary": "The aim of the present study is to investigate the safety of BI 10773 treatment in patients with Type 2 Diabetes Mellitus and high cardiovascular risk."
+  },
+  "conditionsModule": {
+   "conditions": [
+    "Diabetes Mellitus, Type 2"
+   ]
+  },
+  "designModule": {
+   "studyType": "INTERVENTIONAL",
+   "phases": [
+    "PHASE3"
+   ],
+   "designInfo": {
+    "allocation": "RANDOMIZED",
+    "interventionModel": "PARALLEL",
+    "primaryPurpose": "TREATMENT",
+    "maskingInfo": {
+     "masking": "DOUBLE"
+    }
+   },
+   "enrollmentInfo": {
+    "count": 7064,
+    "type": "ACTUAL"
+   }
+  },
+  "armsInterventionsModule": {
+   "armGroups": [
+    {
+     "label": "BI 10773 low dose",
+     "type": "EXPERIMENTAL",
+     "description": "BI 10773 tablets once daily",
+     "interventionNames": [
+      "Drug: BI 10773 low dose",
+      "Drug: Placebo BI 10773 high dose"
+     ]
+    },
+    {
+     "label": "BI 10773 high dose",
+     "type": "EXPERIMENTAL",
+     "description": "BI 10773 tablets once daily",
+     "interventionNames": [
+      "Drug: BI 10773 high dose",
+      "Drug: Placebo BI 10773 low dose"
+     ]
+    },
+    {
+     "label": "Placebo",
+     "type": "PLACEBO_COMPARATOR",
+     "description": "Placebo tablets matching BI 10773",
+     "interventionNames": [
+      "Drug: Placebo BI 10773 high dose",
+      "Drug: Placebo BI 10773 low dose"
+     ]
+    }
+   ],
+   "interventions": [
+    {
+     "type": "DRUG",
+     "name": "BI 10773 low dose",
+     "description": "BI 10773 tablets once daily",
+     "armGroupLabels": [
+      "BI 10773 low dose"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo BI 10773 high dose",
+     "description": "Placebo tablets identical to BI 10773",
+     "armGroupLabels": [
+      "Placebo"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "BI 10773 high dose",
+     "description": "BI 10773 tablets once daily",
+     "armGroupLabels": [
+      "BI 10773 high dose"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo BI 10773 low dose",
+     "description": "Placebo tablets identical to BI 10773",
+     "armGroupLabels": [
+      "BI 10773 high dose"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo BI 10773 low dose",
+     "description": "Placebo tablets identical to BI 10773",
+     "armGroupLabels": [
+      "Placebo"
+     ]
+    },
+    {
+     "type": "DRUG",
+     "name": "Placebo BI 10773 high dose",
+     "description": "Placebo tablets identical to BI 10773",
+     "armGroupLabels": [
+      "BI 10773 low dose"
+     ]
+    }
+   ]
+  },
+  "outcomesModule": {
+   "primaryOutcomes": [
+    {
+     "measure": "Time to the First Occurrence of Any of the Following Adjudicated Components of the Primary Composite Endpoint (3-point MACE): CV Death (Including Fatal Stroke and Fatal MI), Non-fatal MI (Excluding Silent MI), and Non-fatal Stroke.",
+     "description": "Time to the first occurrence of any of the following adjudicated components of the primary composite endpoint (3-point major adverse cardiovascular events (MACE)): cardiovascular (CV) death (including fatal stroke and fatal myocardial infarction (MI)), non-fatal MI (excluding silent MI), and non-fatal stroke.\n\nPercentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    }
+   ],
+   "secondaryOutcomes": [
+    {
+     "measure": "Percentage of Participants With the Composite of All Events Adjudicated (4-point MACE): CV Death (Including Fatal Stroke and Fatal MI), Non-fatal MI (Excluding Silent MI), Non-fatal Stroke and Hospitalization for Unstable Angina Pectoris",
+     "description": "The composite of all events adjudicated (4-point MACE): cardiovascular death (including fatal stroke and fatal myocardial infarction), non-fatal myocardial infarction (excluding silent MI), non-fatal stroke and hospitalization for unstable angina pectoris.This is a key secondary endpoint of the trial.\n\nPercentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    },
+    {
+     "measure": "Percentage of Participants With Silent MI",
+     "description": "Silent MI; defined as presence in the ECG of:\n\n* Any Q-wave in leads V2-V3 \u22650.02 seconds or QS complex in leads V2 and V3\n* Q-wave \u22650.03 seconds and \u22650.1 mV deep or QS complex in leads I, II, aVL, aVF, or V4-V6 in any two leads of a contiguous lead grouping (I, aVL, V6; V4-V6; II, III, and aVF)\n* R-wave \u22650.04 seconds in V1-V2 and R/S \u22651 with a concordant positive T-wave in the absence of a conduction defect.\n\nIt was also required that there had been no adjudicated and confirmed event of either acute MI, hospitalisation for unstable angina, coronary revascularisation procedures or stent thrombosis following randomisation up to and including the date of the specified ECG measurement.\n\nPercentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    },
+    {
+     "measure": "Percentage of Participants With Heart Failure Requiring Hospitalisation (Adjudicated)",
+     "description": "Heart failure requiring hospitalisation (adjudicated). Percentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    },
+    {
+     "measure": "Percentage of Participants With New Onset Albuminuria",
+     "description": "New onset albuminuria defined as urine albumin / creatinine ratio (UACR) \u226530 mg/g.\n\nPercentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    },
+    {
+     "measure": "Percentage of Participants With New Onset Macroalbuminuria",
+     "description": "New onset macroalbuminuria defined as UACR \\>300 mg/g. Percentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    },
+    {
+     "measure": "Percentage of Participants With the Composite Microvascular Outcome",
+     "description": "Composite microvascular outcome defined as:\n\n* Initiation of retinal photocoagulation\n* Vitreous haemorrhage\n* Diabetes-related blindness, or\n* New or worsening nephropathy defined as:\n\n  * New onset of macroalbuminuria; or\n  * Doubling of serum creatinine level accompanied by an eGFR (based on modification of diet in renal disease (MDRD) formula) \u226445 mL/min/1.73m2; or\n  * Initiation of continuous renal replacement therapy, or\n  * Death due to renal disease. Percentage of patients with the event are presented.",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years"
+    }
+   ]
+  },
+  "eligibilityModule": {
+   "eligibilityCriteria": "Inclusion criteria:\n\n1. Diagnosis of type 2 diabetes mellitus prior to informed consent\n2. Male or female patients on diet and exercise regimen who are drug naive or pre treated with any background therapy. Antidiabetic therapy has to be unchanged for 12 weeks prior to randomization.\n3. Glycosylated haemoglobin (HbA1c) of \\>= 7.0% and \\<=10% for patients on background therapy or HbA1c \\>= 7.0% and \\<= 9.0% for drug naive patients\n4. Age \\>= 18 years\n5. Body Mass index \\<= 45 at Visit 1\n6. Signed and dated informed consent\n7. High cardiovascular risk\n\nExclusion criteria:\n\n1. Uncontrolled hyperglycaemia with a glucose level \\>240 mg/dl (\\>13.3 mmol/L) after an overnight fast during placebo run-in and confirmed by a second measurement (not on the same day)\n2. Indication of liver disease, defined by serum levels of either alanine aminotransferase (ALT), aspartate aminotransferase ALT or alkaline phosphatase above 3 x upper limit of normal (ULN) as determined at screening and/or run in.\n3. Planned cardiac surgery or angioplasty within 3 months\n4. Impaired renal function, defined as Glomerular Filtration Rate \\<30 ml/min (severe renal impairment, Modification of Diet in Renal Disease formula) during screening or run in.\n5. Bariatric surgery within the past two years and other gastrointestinal surgeries that induce chronic malabsorption\n6. Blood dyscrasias or any disorders causing haemolysis or unstable Red Blood Cell (e.g. malaria, babesiosis, haemolytic anemia)\n7. Medical history of cancer (except for basal cell carcinoma) and/or treatment for cancer within the last 5 years\n8. Contraindications to background therapy according to the local label\n9. Treatment with anti-obesity drugs (e.g. sibutramine, orlistat) 3 months prior to informed consent or any other treatment at the time of screening (i.e. surgery, aggressive diet regimen, etc.) leading to unstable body weight\n10. Current treatment with systemic steroids at time of informed consent or change in dosage of thyroid hormones within 6 weeks prior to informed consent or any other uncontrolled endocrine disorder except type 2 diabetes mellitus\n11. Pre-menopausal women (last menstruation \\<+ 1 year prior to informed consent) who:\n\n    * are nursing or pregnant or\n    * are of child-bearing potential and are not practicing an acceptable method of birth control, or do not plan to continue using this method throughout the study and do not agree to submit to periodic pregnancy testing during participation in the trial. Acceptable methods of birth control include tubal ligation, transdermal patch, intra uterine devices/systems, oral, implantable or injectable contraceptives, sexual abstinence, double barrier method and vasectomised partner\n12. Alcohol or drug abuse within the 3 months prior to informed consent that would interfere with trial participation or any ongoing condition leading to a decreased compliance to study procedures or study drug intake\n13. Participation in another trial with an investigational drug within 30 days prior to informed consent\n14. Any other clinical condition that would jeopardize patients safety while participating in this clinical trial\n15. Acute coronary syndrome, stroke or TIA within 2 months prior to informed consent",
+   "healthyVolunteers": false,
+   "sex": "ALL",
+   "minimumAge": "18 Years",
+   "stdAges": [
+    "ADULT",
+    "OLDER_ADULT"
+   ]
+  },
+  "referencesModule": {
+   "references": [
+    {
+     "pmid": "41198855",
+     "type": "DERIVED",
+     "citation": "Heerspink HJL, Collier WH, Chaudhari J, Miao S, Tighiouart H, Appel GB, Caravaca-Fontan F, Floege J, Hannedouche T, Imai E, Jafar TH, Lewis JB, Li PKT, Locatelli F, Maes BD, Neuen BL, Perkovic V, Perrone RD, Remuzzi G, Schena FP, Wanner C, Greene T, Inker LA. A meta-analysis of albuminuria as a surrogate endpoint for kidney failure. Nat Med. 2026 Jan;32(1):281-287. doi: 10.1038/s41591-025-04057-z. Epub 2025 Nov 6."
+    },
+    {
+     "pmid": "39026628",
+     "type": "DERIVED",
+     "citation": "Odutayo A, Zinman B, Wanner C, Zwiener I, Lund SS, Hantel S, Fitchett D, Udell JA; EMPA-REG OUTCOME Trial Investigators. Effect of Qualifying Atherosclerotic Cardiovascular Disease Diagnosis Proximity on Cardiovascular Risk and Benefit of Empagliflozin in the EMPA-REG OUTCOME Trial. CJC Open. 2024 Feb 9;6(7):868-875. doi: 10.1016/j.cjco.2024.01.013. eCollection 2024 Jul."
+    },
+    {
+     "pmid": "38992713",
+     "type": "DERIVED",
+     "citation": "Fitchett D, Zinman B, Inzucchi SE, Wanner C, Anker SD, Pocock S, Mattheus M, Vedin O, Lund SS. Effect of empagliflozin on total myocardial infarction events by type and additional coronary outcomes: insights from the randomized EMPA-REG OUTCOME trial. Cardiovasc Diabetol. 2024 Jul 11;23(1):248. doi: 10.1186/s12933-024-02328-6."
+    },
+    {
+     "pmid": "38770818",
+     "type": "DERIVED",
+     "citation": "Natale P, Tunnicliffe DJ, Toyama T, Palmer SC, Saglimbene VM, Ruospo M, Gargano L, Stallone G, Gesualdo L, Strippoli GF. Sodium-glucose co-transporter protein 2 (SGLT2) inhibitors for people with chronic kidney disease and diabetes. Cochrane Database Syst Rev. 2024 May 21;5(5):CD015588. doi: 10.1002/14651858.CD015588.pub2."
+    },
+    {
+     "pmid": "38419787",
+     "type": "DERIVED",
+     "citation": "Hadjadj S, Cooper ME, Steubl D, Petrini M, Hantel S, Mattheus M, Wanner C, Thomas MC. Empagliflozin and Rapid Kidney Function Decline Incidence in Type 2 Diabetes: An Exploratory Analysis From the EMPA-REG OUTCOME Trial. Kidney Med. 2023 Dec 18;6(3):100783. doi: 10.1016/j.xkme.2023.100783. eCollection 2024 Mar."
+    },
+    {
+     "pmid": "38323492",
+     "type": "DERIVED",
+     "citation": "Wanner C, Nangaku M, Kraus BJ, Zinman B, Mattheus M, Hantel S, Schumacher M, Ohneberg K, Schmoor C, Inzucchi SE. How do SGLT2 inhibitors protect the kidney? A mediation analysis of the EMPA-REG OUTCOME trial. Nephrol Dial Transplant. 2024 Aug 30;39(9):1504-1513. doi: 10.1093/ndt/gfae032."
+    },
+    {
+     "pmid": "37449424",
+     "type": "DERIVED",
+     "citation": "Balasubramanian P, Kernan WN, Sheth KN, Ofstad AP, Rosenstock J, Wanner C, Zinman B, Mattheus M, Marx N, Inzucchi SE. Baseline Cardiovascular Risk Factor Control in Patients With Type 2 Diabetes and Coronary Disease Versus Stroke: Secondary Analysis of Cardiovascular Outcome Trials. Stroke. 2023 Aug;54(8):2013-2021. doi: 10.1161/STROKEAHA.122.042053. Epub 2023 Jul 14."
+    },
+    {
+     "pmid": "36700391",
+     "type": "DERIVED",
+     "citation": "Dar MS, Wanner C, Marx N, Ofstad AP, Mattheus M, Kaspers S, Beg SA. Cardiovascular outcomes trial data from EMPA-REG OUTCOME, CAROLINA and CARMELINA: Assessment of a novel staging system for type 2 diabetes. Diabetes Obes Metab. 2023 May;25(5):1372-1384. doi: 10.1111/dom.14989. Epub 2023 Mar 6."
+    },
+    {
+     "pmid": "35472672",
+     "type": "DERIVED",
+     "citation": "Tuttle KR, Levin A, Nangaku M, Kadowaki T, Agarwal R, Hauske SJ, Elsasser A, Ritter I, Steubl D, Wanner C, Wheeler DC. Safety of Empagliflozin in Patients With Type 2 Diabetes and Chronic Kidney Disease: Pooled Analysis of Placebo-Controlled Clinical Trials. Diabetes Care. 2022 Jun 2;45(6):1445-1452. doi: 10.2337/dc21-2034."
+    },
+    {
+     "pmid": "35166009",
+     "type": "DERIVED",
+     "citation": "Kahl S, Ofstad AP, Zinman B, Wanner C, Schuler E, Sattar N, Inzucchi SE, Roden M. Effects of empagliflozin on markers of liver steatosis and fibrosis and their relationship to cardiorenal outcomes. Diabetes Obes Metab. 2022 Jun;24(6):1061-1071. doi: 10.1111/dom.14670. Epub 2022 Mar 8."
+    },
+    {
+     "pmid": "35005582",
+     "type": "DERIVED",
+     "citation": "Ruggenenti P, Kraus BJ, Inzucchi SE, Zinman B, Hantel S, Mattheus M, von Eynatten M, Remuzzi G, Koitka-Weber A, Wanner C. Nephrotic-range proteinuria in type 2 diabetes: Effects of empagliflozin on kidney disease progression and clinical outcomes. EClinicalMedicine. 2021 Dec 24;43:101240. doi: 10.1016/j.eclinm.2021.101240. eCollection 2022 Jan."
+    },
+    {
+     "pmid": "34752913",
+     "type": "DERIVED",
+     "citation": "Reifsnider OS, Kansal AR, Wanner C, Pfarr E, Koitka-Weber A, Brand SB, Stargardter M, Wang C, Kuti E, Ustyugova A. Cost-Effectiveness of Empagliflozin in Patients With Diabetic Kidney Disease in the United States: Findings Based on the EMPA-REG OUTCOME Trial. Am J Kidney Dis. 2022 Jun;79(6):796-806. doi: 10.1053/j.ajkd.2021.09.014. Epub 2021 Nov 6."
+    },
+    {
+     "pmid": "34558768",
+     "type": "DERIVED",
+     "citation": "Ferreira JP, Inzucchi SE, Mattheus M, Meinicke T, Steubl D, Wanner C, Zinman B. Empagliflozin and uric acid metabolism in diabetes: A post hoc analysis of the EMPA-REG OUTCOME trial. Diabetes Obes Metab. 2022 Jan;24(1):135-141. doi: 10.1111/dom.14559. Epub 2021 Oct 4."
+    },
+    {
+     "pmid": "34463409",
+     "type": "DERIVED",
+     "citation": "Vaduganathan M, Inzucchi SE, Sattar N, Fitchett DH, Ofstad AP, Brueckmann M, George JT, Verma S, Mattheus M, Wanner C, Zinman B, Butler J. Effects of empagliflozin on insulin initiation or intensification in patients with type 2 diabetes and cardiovascular disease: Findings from the EMPA-REG OUTCOME trial. Diabetes Obes Metab. 2021 Dec;23(12):2775-2784. doi: 10.1111/dom.14535. Epub 2021 Oct 7."
+    },
+    {
+     "pmid": "34325887",
+     "type": "DERIVED",
+     "citation": "Sharma A, Ofstad AP, Ahmad T, Zinman B, Zwiener I, Fitchett D, Wanner C, George JT, Hantel S, Desai N, Mentz RJ. Patient Phenotypes and SGLT-2 Inhibition in Type 2 Diabetes: Insights From the EMPA-REG OUTCOME Trial. JACC Heart Fail. 2021 Aug;9(8):568-577. doi: 10.1016/j.jchf.2021.03.003."
+    },
+    {
+     "pmid": "34129237",
+     "type": "DERIVED",
+     "citation": "Cherney DZI, Dagogo-Jack S, McGuire DK, Cosentino F, Pratley R, Shih WJ, Frederich R, Maldonado M, Liu J, Wang S, Cannon CP; VERTIS CV Investigators. Kidney outcomes using a sustained >/=40% decline in eGFR: A meta-analysis of SGLT2 inhibitor trials. Clin Cardiol. 2021 Aug;44(8):1139-1143. doi: 10.1002/clc.23665. Epub 2021 Jun 15."
+    },
+    {
+     "pmid": "33754809",
+     "type": "DERIVED",
+     "citation": "Ferreira JP, Kraus BJ, Zwiener I, Lauer S, Zinman B, Fitchett DH, Koitka-Weber A, George JT, Ofstad AP, Wanner C, Zannad F. Cardio/Kidney Composite End Points: A Post Hoc Analysis of the EMPA-REG OUTCOME Trial. J Am Heart Assoc. 2021 Apr 6;10(7):e020053. doi: 10.1161/JAHA.120.020053. Epub 2021 Mar 23."
+    },
+    {
+     "pmid": "33243221",
+     "type": "DERIVED",
+     "citation": "Ferreira JP, Verma S, Fitchett D, Ofstad AP, Lauer S, Zwiener I, George J, Wanner C, Zinman B, Inzucchi SE. Metabolic syndrome in patients with type 2 diabetes and atherosclerotic cardiovascular disease: a post hoc analyses of the EMPA-REG OUTCOME trial. Cardiovasc Diabetol. 2020 Nov 26;19(1):200. doi: 10.1186/s12933-020-01174-6."
+    },
+    {
+     "pmid": "33217335",
+     "type": "DERIVED",
+     "citation": "McGuire DK, Zinman B, Inzucchi SE, Wanner C, Fitchett D, Anker SD, Pocock S, Kaspers S, George JT, von Eynatten M, Johansen OE, Jamal W, Mattheus M, Elsasser U, Hantel S, Lund SS. Effects of empagliflozin on first and recurrent clinical events in patients with type 2 diabetes and atherosclerotic cardiovascular disease: a secondary analysis of the EMPA-REG OUTCOME trial. Lancet Diabetes Endocrinol. 2020 Dec;8(12):949-959. doi: 10.1016/S2213-8587(20)30344-2."
+    },
+    {
+     "pmid": "33050931",
+     "type": "DERIVED",
+     "citation": "Ceriello A, Ofstad AP, Zwiener I, Kaspers S, George J, Nicolucci A. Empagliflozin reduced long-term HbA1c variability and cardiovascular death: insights from the EMPA-REG OUTCOME trial. Cardiovasc Diabetol. 2020 Oct 13;19(1):176. doi: 10.1186/s12933-020-01147-9."
+    },
+    {
+     "pmid": "33004464",
+     "type": "DERIVED",
+     "citation": "Neeland IJ, Eliasson B, Kasai T, Marx N, Zinman B, Inzucchi SE, Wanner C, Zwiener I, Wojeck BS, Yaggi HK, Johansen OE; EMPA-REG OUTCOME Investigators. The Impact of Empagliflozin on Obstructive Sleep Apnea and Cardiovascular and Renal Outcomes: An Exploratory Analysis of the EMPA-REG OUTCOME Trial. Diabetes Care. 2020 Dec;43(12):3007-3015. doi: 10.2337/dc20-1096. Epub 2020 Oct 1."
+    },
+    {
+     "pmid": "32994159",
+     "type": "DERIVED",
+     "citation": "Levin A, Perkovic V, Wheeler DC, Hantel S, George JT, von Eynatten M, Koitka-Weber A, Wanner C; EMPA-REG OUTCOME Investigators. Empagliflozin and Cardiovascular and Kidney Outcomes across KDIGO Risk Categories: Post Hoc Analysis of a Randomized, Double-Blind, Placebo-Controlled, Multinational Trial. Clin J Am Soc Nephrol. 2020 Oct 7;15(10):1433-1444. doi: 10.2215/CJN.14901219. Epub 2020 Sep 29."
+    },
+    {
+     "pmid": "32893717",
+     "type": "DERIVED",
+     "citation": "Waijer SW, Xie D, Inzucchi SE, Zinman B, Koitka-Weber A, Mattheus M, von Eynatten M, Inker LA, Wanner C, Heerspink HJL. Short-Term Changes in Albuminuria and Risk of Cardiovascular and Renal Outcomes in Type 2 Diabetes Mellitus: A Post Hoc Analysis of the EMPA-REG OUTCOME Trial. J Am Heart Assoc. 2020 Sep 15;9(18):e016976. doi: 10.1161/JAHA.120.016976. Epub 2020 Sep 6."
+    },
+    {
+     "pmid": "32618884",
+     "type": "DERIVED",
+     "citation": "Bohm M, Fitchett D, Ofstad AP, Brueckmann M, Kaspers S, George JT, Zwiener I, Zinman B, Wanner C, Marx N, Mancia G, Anker SD, Mahfoud F. Heart failure and renal outcomes according to baseline and achieved blood pressure in patients with type 2 diabetes: results from EMPA-REG OUTCOME. J Hypertens. 2020 Sep;38(9):1829-1840. doi: 10.1097/HJH.0000000000002492."
+    },
+    {
+     "pmid": "32485734",
+     "type": "DERIVED",
+     "citation": "Inzucchi SE, Khunti K, Fitchett DH, Wanner C, Mattheus M, George JT, Ofstad AP, Zinman B. Cardiovascular Benefit of Empagliflozin Across the Spectrum of Cardiovascular Risk Factor Control in the EMPA-REG OUTCOME Trial. J Clin Endocrinol Metab. 2020 Sep 1;105(9):3025-35. doi: 10.1210/clinem/dgaa321."
+    },
+    {
+     "pmid": "32369546",
+     "type": "DERIVED",
+     "citation": "Ferreira JP, Fitchett D, Ofstad AP, Kraus BJ, Wanner C, Zwiener I, Zinman B, Lauer S, George JT, Rossignol P, Zannad F. Empagliflozin for Patients With Presumed Resistant Hypertension: A Post Hoc Analysis of the EMPA-REG OUTCOME Trial. Am J Hypertens. 2020 Dec 31;33(12):1092-1101. doi: 10.1093/ajh/hpaa073."
+    },
+    {
+     "pmid": "31495881",
+     "type": "DERIVED",
+     "citation": "Perkovic V, Koitka-Weber A, Cooper ME, Schernthaner G, Pfarr E, Woerle HJ, von Eynatten M, Wanner C. Choice of endpoint in kidney outcome trials: considerations from the EMPA-REG OUTCOME(R) trial. Nephrol Dial Transplant. 2020 Dec 4;35(12):2103-2111. doi: 10.1093/ndt/gfz179."
+    },
+    {
+     "pmid": "31295358",
+     "type": "DERIVED",
+     "citation": "Kansal A, Reifsnider OS, Proskorovsky I, Zheng Y, Pfarr E, George JT, Kandaswamy P, Ruffolo A. Cost-effectiveness analysis of empagliflozin treatment in people with Type 2 diabetes and established cardiovascular disease in the EMPA-REG OUTCOME trial. Diabet Med. 2019 Nov;36(11):1494-1502. doi: 10.1111/dme.14076. Epub 2019 Jul 23."
+    },
+    {
+     "pmid": "31163986",
+     "type": "DERIVED",
+     "citation": "Butler J, Zannad F, Fitchett D, Zinman B, Koitka-Weber A, von Eynatten M, Zwiener I, George J, Brueckmann M, Cheung AK, Wanner C. Empagliflozin Improves Kidney Outcomes in Patients With or Without Heart Failure. Circ Heart Fail. 2019 Jun;12(6):e005875. doi: 10.1161/CIRCHEARTFAILURE.118.005875. Epub 2019 Jun 5."
+    },
+    {
+     "pmid": "30885684",
+     "type": "DERIVED",
+     "citation": "Verma S, Wanner C, Zwiener I, Ofstad AP, George JT, Fitchett D, Zinman B; EMPA-REG OUTCOME Investigators. Influence of Microvascular Disease on Cardiovascular Events in Type 2 Diabetes. J Am Coll Cardiol. 2019 Jun 4;73(21):2780-2782. doi: 10.1016/j.jacc.2019.03.002. Epub 2019 Mar 15. No abstract available."
+    },
+    {
+     "pmid": "30767353",
+     "type": "DERIVED",
+     "citation": "Januzzi J, Ferreira JP, Bohm M, Kaul S, Wanner C, Brueckmann M, Petrie MC, Ofstad AP, Zeller C, George J, Fitchett D, Zannad F. Empagliflozin reduces the risk of a broad spectrum of heart failure outcomes regardless of heart failure status at baseline. Eur J Heart Fail. 2019 Mar;21(3):386-388. doi: 10.1002/ejhf.1419. Epub 2019 Feb 14. No abstract available."
+    },
+    {
+     "pmid": "30586757",
+     "type": "DERIVED",
+     "citation": "Fitchett D, Inzucchi SE, Cannon CP, McGuire DK, Scirica BM, Johansen OE, Sambevski S, Kaspers S, Pfarr E, George JT, Zinman B. Empagliflozin Reduced Mortality and Hospitalization for Heart Failure Across the Spectrum of Cardiovascular Risk in the EMPA-REG OUTCOME Trial. Circulation. 2019 Mar 12;139(11):1384-1395. doi: 10.1161/CIRCULATIONAHA.118.037778."
+    },
+    {
+     "pmid": "29777264",
+     "type": "DERIVED",
+     "citation": "Verma S, Mazer CD, Fitchett D, Inzucchi SE, Pfarr E, George JT, Zinman B. Empagliflozin reduces cardiovascular events, mortality and renal events in participants with type 2 diabetes after coronary artery bypass graft surgery: subanalysis of the EMPA-REG OUTCOME(R) randomised trial. Diabetologia. 2018 Aug;61(8):1712-1723. doi: 10.1007/s00125-018-4644-9. Epub 2018 May 19."
+    },
+    {
+     "pmid": "29693360",
+     "type": "DERIVED",
+     "citation": "Wittbrodt ET, Eudicone JM, Bell KF, Enhoffer DM, Latham K, Green JB. Eligibility varies among the 4 sodium-glucose cotransporter-2 inhibitor cardiovascular outcomes trials: implications for the general type 2 diabetes US population. Am J Manag Care. 2018 Apr;24(8 Suppl):S138-S145."
+    },
+    {
+     "pmid": "29203583",
+     "type": "DERIVED",
+     "citation": "Inzucchi SE, Zinman B, Fitchett D, Wanner C, Ferrannini E, Schumacher M, Schmoor C, Ohneberg K, Johansen OE, George JT, Hantel S, Bluhmki E, Lachin JM. How Does Empagliflozin Reduce Cardiovascular Mortality? Insights From a Mediation Analysis of the EMPA-REG OUTCOME Trial. Diabetes Care. 2018 Feb;41(2):356-363. doi: 10.2337/dc17-1096. Epub 2017 Dec 4."
+    },
+    {
+     "pmid": "28904068",
+     "type": "DERIVED",
+     "citation": "Wanner C, Lachin JM, Inzucchi SE, Fitchett D, Mattheus M, George J, Woerle HJ, Broedl UC, von Eynatten M, Zinman B; EMPA-REG OUTCOME Investigators. Empagliflozin and Clinical Outcomes in Patients With Type 2 Diabetes Mellitus, Established Cardiovascular Disease, and Chronic Kidney Disease. Circulation. 2018 Jan 9;137(2):119-129. doi: 10.1161/CIRCULATIONAHA.117.028268. Epub 2017 Sep 13."
+    },
+    {
+     "pmid": "28666775",
+     "type": "DERIVED",
+     "citation": "Cherney DZI, Zinman B, Inzucchi SE, Koitka-Weber A, Mattheus M, von Eynatten M, Wanner C. Effects of empagliflozin on the urinary albumin-to-creatinine ratio in patients with type 2 diabetes and established cardiovascular disease: an exploratory analysis from the EMPA-REG OUTCOME randomised, placebo-controlled trial. Lancet Diabetes Endocrinol. 2017 Aug;5(8):610-621. doi: 10.1016/S2213-8587(17)30182-1. Epub 2017 Jun 27."
+    },
+    {
+     "pmid": "28386035",
+     "type": "DERIVED",
+     "citation": "Zinman B, Inzucchi SE, Lachin JM, Wanner C, Fitchett D, Kohler S, Mattheus M, Woerle HJ, Broedl UC, Johansen OE, Albers GW, Diener HC; EMPA-REG OUTCOME Investigators (Empagliflozin Cardiovascular Outcome Event Trial in Type 2 Diabetes Mellitus Patients). Empagliflozin and Cerebrovascular Events in Patients With Type 2 Diabetes Mellitus at High Cardiovascular Risk. Stroke. 2017 May;48(5):1218-1225. doi: 10.1161/STROKEAHA.116.015756. Epub 2017 Apr 6."
+    },
+    {
+     "pmid": "27299675",
+     "type": "DERIVED",
+     "citation": "Wanner C, Inzucchi SE, Lachin JM, Fitchett D, von Eynatten M, Mattheus M, Johansen OE, Woerle HJ, Broedl UC, Zinman B; EMPA-REG OUTCOME Investigators. Empagliflozin and Progression of Kidney Disease in Type 2 Diabetes. N Engl J Med. 2016 Jul 28;375(4):323-34. doi: 10.1056/NEJMoa1515920. Epub 2016 Jun 14."
+    },
+    {
+     "pmid": "26378978",
+     "type": "DERIVED",
+     "citation": "Zinman B, Wanner C, Lachin JM, Fitchett D, Bluhmki E, Hantel S, Mattheus M, Devins T, Johansen OE, Woerle HJ, Broedl UC, Inzucchi SE; EMPA-REG OUTCOME Investigators. Empagliflozin, Cardiovascular Outcomes, and Mortality in Type 2 Diabetes. N Engl J Med. 2015 Nov 26;373(22):2117-28. doi: 10.1056/NEJMoa1504720. Epub 2015 Sep 17."
+    },
+    {
+     "pmid": "24943000",
+     "type": "DERIVED",
+     "citation": "Zinman B, Inzucchi SE, Lachin JM, Wanner C, Ferrari R, Fitchett D, Bluhmki E, Hantel S, Kempthorne-Rawson J, Newman J, Johansen OE, Woerle HJ, Broedl UC. Rationale, design, and baseline characteristics of a randomized, placebo-controlled cardiovascular outcome trial of empagliflozin (EMPA-REG OUTCOME). Cardiovasc Diabetol. 2014 Jun 19;13:102. doi: 10.1186/1475-2840-13-102."
+    }
+   ]
+  }
+ },
+ "resultsSection": {
+  "outcomeMeasuresModule": {
+   "outcomeMeasures": [
+    {
+     "type": "PRIMARY",
+     "title": "Time to the First Occurrence of Any of the Following Adjudicated Components of the Primary Composite Endpoint (3-point MACE): CV Death (Including Fatal Stroke and Fatal MI), Non-fatal MI (Excluding Silent MI), and Non-fatal Stroke.",
+     "description": "Time to the first occurrence of any of the following adjudicated components of the primary composite endpoint (3-point major adverse cardiovascular events (MACE)): cardiovascular (CV) death (including fatal stroke and fatal myocardial infarction (MI)), non-fatal MI (excluding silent MI), and non-fatal stroke.\n\nPercentage of patients with the event are presented.",
+     "populationDescription": "TS",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "2333"
+        },
+        {
+         "groupId": "OG001",
+         "value": "2345"
+        },
+        {
+         "groupId": "OG002",
+         "value": "2342"
+        },
+        {
+         "groupId": "OG003",
+         "value": "4687"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "12.1"
+          },
+          {
+           "groupId": "OG001",
+           "value": "10.4"
+          },
+          {
+           "groupId": "OG002",
+           "value": "10.5"
+          },
+          {
+           "groupId": "OG003",
+           "value": "10.5"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "groupDescription": "Primary objective was to establish the non-inferiority of All empagliflozin relative to placebo for time to first 3-point MACE. A 4-step hierarchical testing strategy was followed for the non-inferiority test of the primary endpoint and then the key secondary endpoint, each at a margin of 1.3, followed by test of superiority of primary and key secondary endpoints.",
+       "testedNonInferiority": true,
+       "nonInferiorityType": "NON_INFERIORITY_OR_EQUIVALENCE",
+       "nonInferiorityComment": "The non-inferiority margin was chosen as 1.3 based on Food and Drug Administration (FDA) Guidance for Industry - Diabetes Mellitus - Evaluating Cardiovascular Risk in New Antidiabetic Therapies to Treat Type 2 Diabetes",
+       "pValue": "<0.0001",
+       "pValueComment": "One-sided test with alpha = 0.0249",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.86",
+       "ciPctValue": "95.02",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.74",
+       "ciUpperLimit": "0.99",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      },
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "0.0382",
+       "pValueComment": "Two-sided test with alpha=0.0498",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.86",
+       "ciPctValue": "95.02",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.74",
+       "ciUpperLimit": "0.99",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With the Composite of All Events Adjudicated (4-point MACE): CV Death (Including Fatal Stroke and Fatal MI), Non-fatal MI (Excluding Silent MI), Non-fatal Stroke and Hospitalization for Unstable Angina Pectoris",
+     "description": "The composite of all events adjudicated (4-point MACE): cardiovascular death (including fatal stroke and fatal myocardial infarction), non-fatal myocardial infarction (excluding silent MI), non-fatal stroke and hospitalization for unstable angina pectoris.This is a key secondary endpoint of the trial.\n\nPercentage of patients with the event are presented.",
+     "populationDescription": "TS",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "2333"
+        },
+        {
+         "groupId": "OG001",
+         "value": "2345"
+        },
+        {
+         "groupId": "OG002",
+         "value": "2342"
+        },
+        {
+         "groupId": "OG003",
+         "value": "4687"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "14.3"
+          },
+          {
+           "groupId": "OG001",
+           "value": "12.8"
+          },
+          {
+           "groupId": "OG002",
+           "value": "12.8"
+          },
+          {
+           "groupId": "OG003",
+           "value": "12.8"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "groupDescription": "A 4-step hierarchical testing strategy was followed for the non-inferiority test of the primary endpoint and then the key secondary endpoint, each at a margin of 1.3, followed by test of superiority of primary and key secondary endpoints.",
+       "testedNonInferiority": true,
+       "nonInferiorityType": "NON_INFERIORITY_OR_EQUIVALENCE",
+       "nonInferiorityComment": "The non-inferiority margin was chosen as 1.3 based on Food and Drug Administration (FDA) Guidance for Industry - Diabetes Mellitus - Evaluating Cardiovascular Risk in New Antidiabetic Therapies to Treat Type 2 Diabetes",
+       "pValue": "<0.0001",
+       "pValueComment": "One-sided test with alpha = 0.0249",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.89",
+       "ciPctValue": "95.02",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.78",
+       "ciUpperLimit": "1.01",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      },
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "groupDescription": "A 4-step hierarchical testing strategy was followed for the non-inferiority test of the primary endpoint and then the key secondary endpoint, each at a margin of 1.3, followed by test of superiority of primary and key secondary endpoints.",
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "0.0795",
+       "pValueComment": "Two-sided test with alpha=0.0498",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.89",
+       "ciPctValue": "95.02",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.78",
+       "ciUpperLimit": "1.01",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With Silent MI",
+     "description": "Silent MI; defined as presence in the ECG of:\n\n* Any Q-wave in leads V2-V3 \u22650.02 seconds or QS complex in leads V2 and V3\n* Q-wave \u22650.03 seconds and \u22650.1 mV deep or QS complex in leads I, II, aVL, aVF, or V4-V6 in any two leads of a contiguous lead grouping (I, aVL, V6; V4-V6; II, III, and aVF)\n* R-wave \u22650.04 seconds in V1-V2 and R/S \u22651 with a concordant positive T-wave in the absence of a conduction defect.\n\nIt was also required that there had been no adjudicated and confirmed event of either acute MI, hospitalisation for unstable angina, coronary revascularisation procedures or stent thrombosis following randomisation up to and including the date of the specified ECG measurement.\n\nPercentage of patients with the event are presented.",
+     "populationDescription": "TS (evaluable cases)",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "1211"
+        },
+        {
+         "groupId": "OG001",
+         "value": "1174"
+        },
+        {
+         "groupId": "OG002",
+         "value": "1204"
+        },
+        {
+         "groupId": "OG003",
+         "value": "2378"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "1.2"
+          },
+          {
+           "groupId": "OG001",
+           "value": "1.6"
+          },
+          {
+           "groupId": "OG002",
+           "value": "1.6"
+          },
+          {
+           "groupId": "OG003",
+           "value": "1.6"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "0.4172",
+       "pValueComment": "Two-sided test with alpha = 0.05.",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "1.28",
+       "ciPctValue": "95",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.70",
+       "ciUpperLimit": "2.33",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With Heart Failure Requiring Hospitalisation (Adjudicated)",
+     "description": "Heart failure requiring hospitalisation (adjudicated). Percentage of patients with the event are presented.",
+     "populationDescription": "TS",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "2333"
+        },
+        {
+         "groupId": "OG001",
+         "value": "2345"
+        },
+        {
+         "groupId": "OG002",
+         "value": "2342"
+        },
+        {
+         "groupId": "OG003",
+         "value": "4687"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "4.1"
+          },
+          {
+           "groupId": "OG001",
+           "value": "2.6"
+          },
+          {
+           "groupId": "OG002",
+           "value": "2.8"
+          },
+          {
+           "groupId": "OG003",
+           "value": "2.7"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "0.0017",
+       "pValueComment": "Two-sided test with alpha = 0.05.",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.65",
+       "ciPctValue": "95",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.50",
+       "ciUpperLimit": "0.85",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With New Onset Albuminuria",
+     "description": "New onset albuminuria defined as urine albumin / creatinine ratio (UACR) \u226530 mg/g.\n\nPercentage of patients with the event are presented.",
+     "populationDescription": "TS (evaluable cases)",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "1374"
+        },
+        {
+         "groupId": "OG001",
+         "value": "1403"
+        },
+        {
+         "groupId": "OG002",
+         "value": "1376"
+        },
+        {
+         "groupId": "OG003",
+         "value": "2779"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "51.2"
+          },
+          {
+           "groupId": "OG001",
+           "value": "51.5"
+          },
+          {
+           "groupId": "OG002",
+           "value": "51.5"
+          },
+          {
+           "groupId": "OG003",
+           "value": "51.5"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "0.2547",
+       "pValueComment": "Two-sided test with alpha = 0.05.",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.95",
+       "ciPctValue": "95",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.87",
+       "ciUpperLimit": "1.04",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With New Onset Macroalbuminuria",
+     "description": "New onset macroalbuminuria defined as UACR \\>300 mg/g. Percentage of patients with the event are presented.",
+     "populationDescription": "TS (evaluable cases)",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "2033"
+        },
+        {
+         "groupId": "OG001",
+         "value": "2037"
+        },
+        {
+         "groupId": "OG002",
+         "value": "2054"
+        },
+        {
+         "groupId": "OG003",
+         "value": "4091"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "16.2"
+          },
+          {
+           "groupId": "OG001",
+           "value": "10.9"
+          },
+          {
+           "groupId": "OG002",
+           "value": "11.5"
+          },
+          {
+           "groupId": "OG003",
+           "value": "11.2"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "<0.0001",
+       "pValueComment": "Two-sided test with alpha = 0.05.",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.62",
+       "ciPctValue": "95",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.54",
+       "ciUpperLimit": "0.72",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    },
+    {
+     "type": "SECONDARY",
+     "title": "Percentage of Participants With the Composite Microvascular Outcome",
+     "description": "Composite microvascular outcome defined as:\n\n* Initiation of retinal photocoagulation\n* Vitreous haemorrhage\n* Diabetes-related blindness, or\n* New or worsening nephropathy defined as:\n\n  * New onset of macroalbuminuria; or\n  * Doubling of serum creatinine level accompanied by an eGFR (based on modification of diet in renal disease (MDRD) formula) \u226445 mL/min/1.73m2; or\n  * Initiation of continuous renal replacement therapy, or\n  * Death due to renal disease. Percentage of patients with the event are presented.",
+     "populationDescription": "TS (evaluable cases)",
+     "reportingStatus": "POSTED",
+     "paramType": "NUMBER",
+     "unitOfMeasure": "percentage of participants",
+     "timeFrame": "From randomisation to individual end of observation, up to 4.6 years",
+     "groups": [
+      {
+       "id": "OG000",
+       "title": "Placebo",
+       "description": "Oral administration of Placebo matching empagliflozin 10 mg or 25 mg (1 tablet once daily)"
+      },
+      {
+       "id": "OG001",
+       "title": "Empagliflozin 10 mg",
+       "description": "Oral administration of Empagliflozin 10 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG002",
+       "title": "Empagliflozin 25 mg",
+       "description": "Oral administration of Empagliflozin 25 mg (BI 10773) film coated tablets (1 tablet once daily)"
+      },
+      {
+       "id": "OG003",
+       "title": "All Empagliflozin",
+       "description": "Patients who received either 10 mg or 25 mg of empagliflozin were pooled into a common empagliflozin treatment group"
+      }
+     ],
+     "denoms": [
+      {
+       "units": "Participants",
+       "counts": [
+        {
+         "groupId": "OG000",
+         "value": "2068"
+        },
+        {
+         "groupId": "OG001",
+         "value": "2057"
+        },
+        {
+         "groupId": "OG002",
+         "value": "2075"
+        },
+        {
+         "groupId": "OG003",
+         "value": "4132"
+        }
+       ]
+      }
+     ],
+     "classes": [
+      {
+       "categories": [
+        {
+         "measurements": [
+          {
+           "groupId": "OG000",
+           "value": "20.5"
+          },
+          {
+           "groupId": "OG001",
+           "value": "13.9"
+          },
+          {
+           "groupId": "OG002",
+           "value": "14.1"
+          },
+          {
+           "groupId": "OG003",
+           "value": "14.0"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "analyses": [
+      {
+       "groupIds": [
+        "OG000",
+        "OG003"
+       ],
+       "testedNonInferiority": false,
+       "nonInferiorityType": "SUPERIORITY_OR_OTHER",
+       "pValue": "<0.0001",
+       "pValueComment": "Two-sided test with alpha = 0.05.",
+       "statisticalMethod": "Cox proportional hazards model",
+       "statisticalComment": "Cox proportional hazards model with factors for treatment, age, gender, categorised BMI, HbA1c, eGFR and geographical region.",
+       "paramType": "Hazard Ratio (HR)",
+       "paramValue": "0.62",
+       "ciPctValue": "95",
+       "ciNumSides": "TWO_SIDED",
+       "ciLowerLimit": "0.54",
+       "ciUpperLimit": "0.70",
+       "estimateComment": "All Empagliflozin divided by Placebo"
+      }
+     ]
+    }
+   ]
+  },
+  "moreInfoModule": {
+   "limitationsAndCaveats": {
+    "description": "2 sets of duplicates(4 patients(pts)) were counted only once.652 sites were initiated and 611 enrolled.One site transferred all pts to other sites.27 pts randomised and 13 pts screened were excluded from analyses due to serious non-compliance"
+   },
+   "certainAgreement": {
+    "piSponsorEmployee": false,
+    "restrictionType": "OTHER",
+    "restrictiveAgreement": true,
+    "otherDetails": "Boehringer Ingelheim (BI) acknowledges that investigators have the right to publish the study results. Investigators shall provide BI with a copy of any publication or presentation for review prior to any submission. Such review will be done with regard to proprietary information, information related to patentable inventions, medical, scientific, and statistical accuracy within 60 days. BI may request a delay of the publication in order to protect BI's intellectual property rights"
+   },
+   "pointOfContact": {
+    "title": "Boehringer Ingelheim Call Center",
+    "organization": "Boehringer Ingelheim",
+    "email": "clintriage.rdg@boehringer-ingelheim.com",
+    "phone": "800-243-0127",
+    "phoneExt": "+1"
+   }
+  }
+ },
+ "hasResults": true
+}

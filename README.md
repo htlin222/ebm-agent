@@ -14,23 +14,31 @@
 ```text
 ebm-agent/
 ├── README.md               # 本專案架構說明與開發規格（Claude Code 進入點）
-├── CLAUDE.md               # Claude Code 專屬工作指令與程式碼規範（待建立）
+├── CLAUDE.md               # Claude Code 專屬工作指令與程式碼規範
 ├── SOUL.md                 # Agent 核心原則：嚴謹度、防幻覺紅線、引用規範
-├── workflows/              # EBM 5A 標準作業程序（純文字 Skills）
-│   ├── 1_ask.md            # 臨床問題拆解（PICO）與 PubMed 布林檢索式生成
-│   ├── 2_acquire.md        # 文獻檢索策略、納入排除標準與資料去重
-│   ├── 3_appraise.md       # 依問題類型動態載入評讀檢核表（ROB 2 / QUADAS-2 / PRISMA）
-│   └── 4_apply.md          # 證據整合與醫病共享決策（SDM）衛教摘要生成
-├── tools/                  # 外部工具與確定性計算腳本（MCP / Python）
-│   ├── pubmed_client.py    # 串接 PubMed E-utilities API 抓取真實文獻與 PMID
-│   ├── ctgov_client.py     # 串接 ClinicalTrials.gov API v2（NCT 編號與試驗結果）
-│   ├── stats_calc.py       # 確定性統計計算腳本（ARR, NNT, CI 換算，避免 LLM 算術幻覺）
-│   └── phi_scrubber.py     # 本地端病患個資（PHI）去識別化過濾器
-├── memory/                 # 狀態與知識庫管理
-│   ├── session_state.json  # 單次查詢暫存狀態機
-│   └── knowledge_base.md   # 跨次累積的臨床實證摘要（含有效期限 TTL 標記）
-└── evals/                  # 模型切換回歸測試集（Golden Dataset）
-    └── benchmark_cases.json
+├── pyproject.toml          # uv 專案設定（tools 僅用標準函式庫；dev：pytest、ruff）
+├── .env.example            # NCBI_API_KEY / NCBI_EMAIL 範本
+├── workflows/              # EBM 5A 標準作業程序（純文字 Skills，跨模型可攜）
+│   ├── 1_ask.md            # PICO、問題類型路由、PubMed / CT.gov 檢索式 🛑 中斷點
+│   ├── 2_acquire.md        # 檢索、初篩（map-reduce）、去重與 NCT 連結 🛑 中斷點
+│   ├── 3_appraise.md       # 依設計載入檢核表、逐字佐證、GRADE
+│   ├── 4_apply.md          # 個人化絕對效果、醫師版報告 + SDM 衛教、verify 護欄
+│   ├── 5_assess.md         # 流程自評、交付前複驗、知識庫寫入（TTL）
+│   └── checklists/         # rob2 / quadas2 / quips / robins / amstar2
+├── tools/                  # 確定性 CLI（stdout JSON、stderr log、exit 0/1/2/3）
+│   ├── pubmed_client.py    # E-utilities：search / fetch（abstract only，預留全文介面）
+│   ├── ctgov_client.py     # ClinicalTrials.gov API v2：get / search（含結果與關聯 PMID）
+│   ├── stats_calc.py       # ARR/RRR/NNT(CI)/RR/OR、Sens/Spec/LR、事後機率、個人化 NNT
+│   ├── phi_scrubber.py     # 規則式去識別化（台灣格式：身分證、民國日期…）
+│   ├── session.py          # session_state.json 唯一寫入者：5A 順序、中斷點、來源登記
+│   └── verify_output.py    # 防幻覺硬護欄 C1–C7（引用、數字、標註、免責、醫囑、PHI）
+├── memory/
+│   ├── session_state.json  # 單次查詢狀態機（執行期產生，不進版控）
+│   └── knowledge_base.md   # 跨次累積的臨床實證摘要（含 review_by TTL）
+├── evals/                  # 模型切換回歸測試集（Golden Dataset）
+│   ├── benchmark_cases.json
+│   └── score_case.py       # 確定性評分（不呼叫 LLM）
+└── tests/                  # pytest；PubMed / CT.gov 以錄製 fixture 測試
 ```
 
 ---
@@ -42,19 +50,19 @@ ebm-agent/
 ### 3.1 資料來源與防幻覺 (Acquisition & Grounding)
 *   **文獻顆粒度：** ✅ `[已決定 2026-12-07]` MVP 僅抓 PubMed Abstract（輸出標註 `abstract only`）；`pubmed_client.py` 預留全文介面，第二階段再接 PMC OA XML。
 *   **資料源邊界：** ✅ `[已決定 2026-12-07]` PubMed + ClinicalTrials.gov（API v2，新增 `tools/ctgov_client.py`）。專科學會指引（NCCN / ESMO）暫不納入。
-*   **防幻覺硬護欄：** 必須透過 Python 腳本強制比對，確保 Agent 輸出的每一個 `PMID` 與數據皆存在於 `tools/pubmed_client.py` 抓回的原始資料中，查無資料時觸發強制退場機制。
+*   **防幻覺硬護欄：** ✅ `[已實作 2026-12-07]` `tools/verify_output.py`（C1–C7）＋ `session.py`（候選清單與評讀佐證必須對回已抓取原文）。必須透過 Python 腳本強制比對，確保 Agent 輸出的每一個 `PMID` 與數據皆存在於 `tools/pubmed_client.py` 抓回的原始資料中，查無資料時觸發強制退場機制。
 
 ### 3.2 臨床推理與評讀引擎 (Clinical Reasoning & Appraisal)
-*   **問題類型路由：** 需自動辨識臨床問題屬於「治療（Therapy）」、「診斷（Diagnosis）」、「預後（Prognosis）」或「病因（Etiology）」，並動態掛載對應的評讀標準。
+*   **問題類型路由：** ✅ `[已實作 2026-12-07]` `1_ask` 判定 `question_type`，`3_appraise` 依研究設計載入 `checklists/`。需自動辨識臨床問題屬於「治療（Therapy）」、「診斷（Diagnosis）」、「預後（Prognosis）」或「病因（Etiology）」，並動態掛載對應的評讀標準。
 *   **證據衝突處理：** 當多篇高品質研究結論衝突時，依「研究設計等級 > 樣本數與追蹤時間 > 異質性 ($I^2$) > 族群相似度」給予權重。
-*   **確定性統計計算：** 所有 ARR、NNT 的換算必須交由 `tools/stats_calc.py` 執行，嚴禁讓 LLM 自行心算。
+*   **確定性統計計算：** ✅ `[已實作 2026-12-07]` `tools/stats_calc.py`。所有 ARR、NNT 的換算必須交由 `tools/stats_calc.py` 執行，嚴禁讓 LLM 自行心算。
 
 ### 3.3 上下文與記憶管理 (Context & State Management)
 *   **Token 預算控制：** 大量文獻需經過 Map-Reduce 摘要壓縮後再進入最終評讀，避免 Context Window 過載導致中間遺忘。
 *   **記憶隔離與過期機制：** 單次問診狀態（`session_state.json`）與長期知識庫（`knowledge_base.md`）分離，並為臨床指引設定過期淘汰標籤（TTL）。
 
 ### 3.4 人機協作與安全護欄 (Human-in-the-Loop & Guardrails)
-*   **強制中斷點（Breakpoints）：**
+*   **強制中斷點（Breakpoints）：** ✅ `[已實作 2026-12-07]` 由 `session.py` 強制（未 approve → exit 3；上游修改 → 下游自動 stale）。
     1.  `1_ask` 生成 PICO 與檢索式後，**暫停**等待醫師確認關鍵字。
     2.  `2_acquire` 列出初步篩選文獻清單後，**暫停**等待醫師確認納入/排除。
 *   **臨床責任邊界：** 所有輸出強制加上決策輔助免責標記，不產出直接醫囑。
@@ -66,10 +74,33 @@ ebm-agent/
 
 ---
 
-## 4. 給 Claude Code 的啟動指令 (Next Steps)
+## 4. 快速上手 (Quick Start)
 
-當你在終端機啟動 `claude` 後，可直接複製以下指令來接續開發：
+```bash
+uv sync                                  # 安裝 dev 依賴（tools 本身只用標準函式庫）
+uv run pytest                            # 單元測試（不打網路）
+uv run pytest -m network                 # 真實 API 煙霧測試
+```
 
-> 「請先閱讀專案根目錄的 `README.md`。我們現在要從零開始建置這個 Platform-Agnostic 的實證醫學 AI Agent。
-> 1. 請先幫我建立上述的專案資料夾結構，並生成 `CLAUDE.md` 與 `SOUL.md` 的初版草稿。
-> 2. 接著，請針對第 3 節『待拍板之架構規格』中標記為 `[待決定]` 的項目，向我逐一確認實作偏好，確認完畢後我們再開始寫 `workflows/` 與 `tools/`。」
+一次完整流程（每步細節見 `workflows/`）：
+
+```bash
+uv run tools/session.py init < question.txt                     # 去識別化 + 建 session
+uv run tools/session.py set-step ask < ask.json                 # PICO / 檢索式
+uv run tools/session.py approve ask --by "Dr. X"                # 🛑 醫師確認
+uv run tools/pubmed_client.py search --term '...' | uv run tools/pubmed_client.py fetch \
+  | uv run tools/session.py add-sources                         # 原文入庫
+uv run tools/session.py set-step acquire < acquire.json         # 候選清單
+uv run tools/session.py approve acquire --by "Dr. X"            # 🛑 醫師確認
+uv run tools/stats_calc.py therapy --control-events ... | uv run tools/session.py add-sources
+uv run tools/session.py set-step appraise < appraise.json       # 佐證逐字比對原文
+uv run tools/verify_output.py report.md                         # 護欄：失敗即 exit 3
+```
+
+## 5. 尚未完成 (Roadmap)
+
+- **LLM adapter 層**：目前 workflows 由人或任何 Agent 照 SOP 呼叫 tools；統一的「prompt in → text out」adapter 與自動 runner 尚未建立。
+- **全文**：`pubmed_client.fetch_fulltext` 已預留，第二階段接 PMC OA XML。
+- **Map-Reduce token 控制**：SOP 已規定一次一篇，尚無程式化的批次與摘要壓縮。
+- **evals runner**：`score_case.py` 可評分單一 session，尚無「跑完全部 case」的批次 harness。
+- **Local REST API**：CLI 核心已是純函式，REST 為薄包裝，待 EMR 整合需求確定後實作。

@@ -1,0 +1,23 @@
+[project]
+name = "ebm-agent"
+version = "0.1.0"
+description = "Evidence-based medicine 5A research assistant: deterministic tools + plain-text workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["network: 真實網路呼叫，預設不跑（pytest -m network 啟用）"]
+addopts = "-m 'not network'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
