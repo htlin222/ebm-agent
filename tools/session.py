@@ -214,6 +214,11 @@ def add_sources(state: dict, payload: dict, label: str = "") -> list[str]:
         sid = f"S{len(state['sources']['stats']) + 1}"
         state["sources"]["stats"].append({"id": sid, "label": label, "result": result})
         added.append(sid)
+    elif tool == "scopus_client":
+        raise ValueError(
+            "Scopus 結果不可直接登記為來源（僅作檢索輔助）；"
+            "請先 pipe 給 pubmed_client fetch，以 PubMed 摘要登記"
+        )
     else:
         raise ValueError(
             "無法辨識的來源；只接受 pubmed_client fetch、ctgov_client get/search、stats_calc"

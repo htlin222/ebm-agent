@@ -19,6 +19,12 @@ DISCLAIMER = (
     "> 本內容為實證文獻整理之決策輔助資訊，不構成醫療建議或醫囑。\n"
     "> 臨床決策應由具執照之醫療人員依病人個別狀況判斷。"
 )
+ATTRIBUTION = (
+    "> 文獻書目與摘要資料：Courtesy of the U.S. National Library of Medicine（PubMed）。"
+    "試驗登錄資料來自 ClinicalTrials.gov。\n"
+    "> 本內容反映檢索當下的資料，可能不是 NLM 最新版本；NLM 與 NCBI 未審閱或背書本工具及其內容。\n"
+    "> NCBI 免責與版權聲明：https://www.ncbi.nlm.nih.gov/home/about/policies/"
+)
 ASK_OUTPUT = {
     "question_type": "therapy",
     "pico": {
@@ -87,11 +93,19 @@ GOOD_REPORT = f"""# EBM 摘要：empagliflozin 與心血管事件
 |---|---|---|---|
 | 3-point MACE | 10.5% | 12.1% | [PMID: 26378978] |
 
+{ATTRIBUTION}
+
 {DISCLAIMER}
 """
 
 
 class TestSession:
+    def test_scopus_output_cannot_be_registered_as_source(self):
+        s = session.new_session("SGLT2i 能否降低心衰竭住院？")
+        payload = {"tool": "scopus_client", "action": "search", "result": {"records": []}}
+        with pytest.raises(ValueError, match="pubmed_client fetch"):
+            session.add_sources(s, payload)
+
     def test_init_scrubs_phi(self):
         s = session.new_session("病歷號：12345678，2024/03/05 胸痛入院")
         assert "12345678" not in s["question"]["text"]
@@ -186,6 +200,17 @@ class TestVerify:
     def test_missing_disclaimer(self, state):
         r = verify_output.verify(GOOD_REPORT.replace(DISCLAIMER, ""), approved(state))
         assert any(v["check"] == "C5_disclaimer" for v in r["violations"])
+
+    def test_missing_nlm_attribution(self, state):
+        r = verify_output.verify(GOOD_REPORT.replace(ATTRIBUTION, ""), approved(state))
+        assert any(v["check"] == "C8_nlm_attribution" for v in r["violations"])
+
+    def test_attribution_not_required_without_pubmed_citation(self, state):
+        report = (
+            "試驗登錄之主要結果：安慰劑組 12.1% [NCT01131676]。\n\n" + DISCLAIMER + "\n"
+        )
+        r = verify_output.verify(report, approved(state))
+        assert not any(v["check"] == "C8_nlm_attribution" for v in r["violations"])
 
     def test_direct_order(self, state):
         bad = GOOD_REPORT + "\n請給予 empagliflozin 10 mg 每日一次。\n"

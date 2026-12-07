@@ -17,7 +17,7 @@ ebm-agent/
 ├── CLAUDE.md               # Claude Code 專屬工作指令與程式碼規範
 ├── SOUL.md                 # Agent 核心原則：嚴謹度、防幻覺紅線、引用規範
 ├── pyproject.toml          # uv 專案設定（tools 僅用標準函式庫；dev：pytest、ruff）
-├── .env.example            # NCBI_API_KEY / NCBI_EMAIL 範本
+├── .env.example            # NCBI_API_KEY / NCBI_EMAIL / SCOPUS_API_KEY 範本
 ├── workflows/              # EBM 5A 標準作業程序（純文字 Skills，跨模型可攜）
 │   ├── 1_ask.md            # PICO、問題類型路由、PubMed / CT.gov 檢索式 🛑 中斷點
 │   ├── 2_acquire.md        # 檢索、初篩（map-reduce）、去重與 NCT 連結 🛑 中斷點
@@ -28,10 +28,11 @@ ebm-agent/
 ├── tools/                  # 確定性 CLI（stdout JSON、stderr log、exit 0/1/2/3）
 │   ├── pubmed_client.py    # E-utilities：search / fetch（abstract only，預留全文介面）
 │   ├── ctgov_client.py     # ClinicalTrials.gov API v2：get / search（含結果與關聯 PMID）
+│   ├── scopus_client.py    # Scopus Search API：僅檢索輔助，對回 PMID 後交 PubMed 取摘要
 │   ├── stats_calc.py       # ARR/RRR/NNT(CI)/RR/OR、Sens/Spec/LR、事後機率、個人化 NNT
 │   ├── phi_scrubber.py     # 規則式去識別化（台灣格式：身分證、民國日期…）
 │   ├── session.py          # session_state.json 唯一寫入者：5A 順序、中斷點、來源登記
-│   └── verify_output.py    # 防幻覺硬護欄 C1–C7（引用、數字、標註、免責、醫囑、PHI）
+│   └── verify_output.py    # 防幻覺硬護欄 C1–C8（引用、數字、標註、免責、醫囑、PHI、NLM 來源標示）
 ├── memory/
 │   ├── session_state.json  # 單次查詢狀態機（執行期產生，不進版控）
 │   └── knowledge_base.md   # 跨次累積的臨床實證摘要（含 review_by TTL）
@@ -50,7 +51,8 @@ ebm-agent/
 ### 3.1 資料來源與防幻覺 (Acquisition & Grounding)
 *   **文獻顆粒度：** ✅ `[已決定 2026-12-07]` MVP 僅抓 PubMed Abstract（輸出標註 `abstract only`）；`pubmed_client.py` 預留全文介面，第二階段再接 PMC OA XML。
 *   **資料源邊界：** ✅ `[已決定 2026-12-07]` PubMed + ClinicalTrials.gov（API v2，新增 `tools/ctgov_client.py`）。專科學會指引（NCCN / ESMO）暫不納入。
-*   **防幻覺硬護欄：** ✅ `[已實作 2026-12-07]` `tools/verify_output.py`（C1–C7）＋ `session.py`（候選清單與評讀佐證必須對回已抓取原文）。必須透過 Python 腳本強制比對，確保 Agent 輸出的每一個 `PMID` 與數據皆存在於 `tools/pubmed_client.py` 抓回的原始資料中，查無資料時觸發強制退場機制。
+    *   ✅ `[已決定 2026-12-07]` 加入 Scopus，但**僅作檢索輔助**（`tools/scopus_client.py`）：不取摘要、不可直接成為引用來源，必須對回 PubMed PMID；不寫入長期知識庫。理由：Elsevier API Service Agreement §2.4 限制 Scopus 資料接入 AI 系統（含 RAG、快取）與長期保存。
+*   **防幻覺硬護欄：** ✅ `[已實作 2026-12-07]` `tools/verify_output.py`（C1–C8）＋ `session.py`（候選清單與評讀佐證必須對回已抓取原文）。必須透過 Python 腳本強制比對，確保 Agent 輸出的每一個 `PMID` 與數據皆存在於 `tools/pubmed_client.py` 抓回的原始資料中，查無資料時觸發強制退場機制。
 
 ### 3.2 臨床推理與評讀引擎 (Clinical Reasoning & Appraisal)
 *   **問題類型路由：** ✅ `[已實作 2026-12-07]` `1_ask` 判定 `question_type`，`3_appraise` 依研究設計載入 `checklists/`。需自動辨識臨床問題屬於「治療（Therapy）」、「診斷（Diagnosis）」、「預後（Prognosis）」或「病因（Etiology）」，並動態掛載對應的評讀標準。

@@ -17,6 +17,8 @@
    - 數值（ARR、RRR、NNT/NNH、OR/RR、95% CI、敏感度/特異度、LR、post-test probability）→ `tools/stats_calc.py`
    - 文獻存在性與 PMID → `tools/pubmed_client.py`（MVP 只抓 abstract，預留全文介面）
    - 試驗登錄與 NCT 編號 → `tools/ctgov_client.py`（ClinicalTrials.gov API v2）
+   - Scopus → `tools/scopus_client.py`，**只當檢索輔助**：不取摘要（`field=` 白名單）、輸出不可直接
+     `add-sources`、不可寫進 `memory/knowledge_base.md`（Elsevier 協議限制）
    - 去識別化 → `tools/phi_scrubber.py`
 3. **防幻覺護欄必須是程式碼，不是 prompt**：輸出中的每一個 PMID 與數字，都要能以腳本比對回
    `memory/session_state.json` 裡抓回的原始資料；比對失敗 → 非零 exit code，流程中止。
@@ -34,6 +36,7 @@
 - 型別標註完整；lint/format 用 `ruff`。
 - 外部 API（NCBI E-utilities）需遵守 rate limit（無 API key 3 req/s、有 key 10 req/s），
   API key 讀環境變數 `NCBI_API_KEY`，寫在 `.env`（不進版控），提供 `.env.example`。
+- Scopus：9 req/s、每週 20,000 次；金鑰 `SCOPUS_API_KEY` 只放 header（`X-ELS-APIKey`），不放 URL。
 
 ## workflows/ 撰寫慣例
 

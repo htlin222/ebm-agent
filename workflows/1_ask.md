@@ -2,7 +2,7 @@
 
 ## 目的
 
-把醫師的臨床問題轉成：問題類型、結構化 PICO、可直接執行的 PubMed 與 ClinicalTrials.gov 檢索式。
+把醫師的臨床問題轉成：問題類型、結構化 PICO、可直接執行的 PubMed、Scopus 與 ClinicalTrials.gov 檢索式。
 本步驟**不檢索、不回答問題**，只產出「要怎麼找」。
 
 ## 輸入
@@ -38,15 +38,19 @@
      - prognosis：`cohort studies[Mesh] OR prognosis[Mesh]`
      - etiology：`cohort studies[Mesh] OR case-control studies[Mesh]`
    - 給一個「主檢索式」，與一個「放寬版」（拿掉 filter 或某個同義詞群），供命中太少時使用。
-5. **組 ClinicalTrials.gov 檢索參數**：`cond`（P 的疾病）、`intr`（I）、必要時 `status`。
-6. **先試跑估量**（只看筆數，不看內容，不算檢索）：
+5. **組 Scopus 檢索式**（選用；需已設定 `SCOPUS_API_KEY`）：把 PubMed 主檢索式的概念改寫成
+   `TITLE-ABS-KEY(同義詞1 OR 同義詞2 ...) AND TITLE-ABS-KEY(...)`。Scopus 沒有 MeSH，靠自由詞；
+   研究設計 filter 以自由詞表達（例：`TITLE-ABS-KEY(randomi*ed OR "meta-analysis")`），
+   可加 `AND DOCTYPE(ar OR re)` 排除會議摘要。Scopus 僅作檢索輔助，用來補 PubMed 漏抓的文獻。
+6. **組 ClinicalTrials.gov 檢索參數**：`cond`（P 的疾病）、`intr`（I）、必要時 `status`。
+7. **先試跑估量**（只看筆數，不看內容，不算檢索）：
    ```bash
    uv run tools/pubmed_client.py search --term '<主檢索式>' --retmax 0
    ```
    把 `count` 與 `query_translation` 寫進輸出，讓醫師判斷寬嚴。
    - 0 筆 → 改用放寬版重試一次，兩者皆 0 則在輸出中如實說明。
    - > 500 筆 → 建議收窄（加 filter、限定年份），但仍交由醫師決定。
-7. **寫入 session**，狀態自動變為 `pending_review`：
+8. **寫入 session**，狀態自動變為 `pending_review`：
    ```bash
    uv run tools/session.py set-step ask < ask_output.json
    ```
@@ -87,6 +91,7 @@
         "pubmed_broad": {"type": "string"},
         "pubmed_count": {"type": "integer"},
         "pubmed_query_translation": {"type": "string"},
+        "scopus": {"type": "string", "description": "選用；Scopus TITLE-ABS-KEY 語法"},
         "ctgov": {"type": "object", "properties": {
           "cond": {"type": "string"}, "intr": {"type": "string"},
           "status": {"type": "array", "items": {"type": "string"}}}}
