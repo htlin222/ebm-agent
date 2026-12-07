@@ -14,7 +14,10 @@
 
 1. `uv run tools/session.py require apply`。
 2. **再跑一次護欄**，確認最終交付的報告未在 apply 之後被手改：
-   `uv run tools/verify_output.py <report_path>`。
+   ```bash
+   uv run tools/verify_output.py reports/clinician.md --audience clinician
+   uv run tools/verify_output.py reports/patient.md   --audience patient
+   ```
 3. **流程自評**（每項 yes / no / n.a.，no 要寫原因）：
    - 檢索是否涵蓋 SR/MA 與最新 RCT？檢索日期距今是否 < 3 個月？
    - 是否有 `unpublished_with_results` 未處理？

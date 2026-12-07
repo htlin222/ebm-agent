@@ -276,3 +276,90 @@ class TestAppraiseQuotes:
         state["steps"]["acquire"]["included"] = ["NCT01131676"]
         with pytest.raises(GuardrailError):
             session.set_step(state, "appraise", self._appraise("placebo"))
+
+
+# ---------------------------------------------------------------- 醫師版／病人版拆檔
+# 規格（使用者 2026-12-07 決定）：4_apply 產出兩份 Markdown，各自過護欄。
+# 病人版：不放文獻編號、不用專業統計術語（C9）；數字只能來自 stats_calc 或問題本身（C3 既有規則）。
+# 數字期望值：EMPA-REG 對照組 282/2333 = 12.1%、治療組 490/4687 = 10.5%、NNT 62（見 stats S1）。
+
+PATIENT_REPORT = f"""# 給您的說明：這個藥能不能減少心血管事件？
+
+每 100 位像您這樣的人，不吃這個藥，約有 12.1 位會發生心臟病發作、中風或心血管死亡；
+吃這個藥的話，約有 10.5 位。
+
+換句話說，大約每 62 位吃藥的人，就有 1 位因此避免一次這樣的事件。
+
+## 可能的壞處
+生殖器感染較常見，請和醫師討論。
+
+## 您可以問醫師的問題
+- 對我來說最在意的是什麼？
+
+{DISCLAIMER}
+"""
+
+
+def apply_output(clinician: str = GOOD_REPORT, patient: str = PATIENT_REPORT) -> dict:
+    return {
+        "reports": {
+            "clinician": {"path": "reports/clinician.md", "markdown": clinician},
+            "patient": {"path": "reports/patient.md", "markdown": patient},
+        }
+    }
+
+
+def ready_for_apply(state: dict) -> dict:
+    approved(state)
+    session.set_step(state, "appraise", {"studies": []})
+    return state
+
+
+class TestPatientAudience:
+    def test_patient_report_passes(self, state):
+        r = verify_output.verify(PATIENT_REPORT, approved(state), audience="patient")
+        assert r["ok"], r["violations"]
+
+    @pytest.mark.parametrize(
+        "jargon", ["hazard ratio 0.86", "HR 0.86", "95% CI", "GRADE 中等", "NNT 62", "p<0.05"]
+    )
+    def test_jargon_rejected(self, state, jargon):
+        bad = PATIENT_REPORT.replace("換句話說", f"（{jargon}）換句話說")
+        r = verify_output.verify(bad, approved(state), audience="patient")
+        assert any(v["check"] == "C9_patient_plain_language" for v in r["violations"])
+
+    def test_citation_ids_rejected(self, state):
+        bad = PATIENT_REPORT.replace("換句話說", "[PMID: 26378978] 換句話說")
+        r = verify_output.verify(bad, approved(state), audience="patient")
+        assert any(v["check"] == "C9_patient_plain_language" for v in r["violations"])
+
+    def test_clinician_report_may_use_jargon(self, state):
+        r = verify_output.verify(GOOD_REPORT, approved(state), audience="clinician")
+        assert not any(v["check"] == "C9_patient_plain_language" for v in r["violations"])
+
+    def test_unknown_audience(self, state):
+        with pytest.raises(ValueError):
+            verify_output.verify(GOOD_REPORT, approved(state), audience="nurse")
+
+
+class TestApplyTwoReports:
+    def test_both_reports_pass(self, state):
+        ready_for_apply(state)
+        session.set_step(state, "apply", apply_output())
+        out = state["steps"]["apply"]["output"]
+        assert state["steps"]["apply"]["status"] == "done"
+        assert out["verify"]["clinician"]["ok"] and out["verify"]["patient"]["ok"]
+
+    def test_missing_patient_report(self, state):
+        ready_for_apply(state)
+        bad = apply_output()
+        del bad["reports"]["patient"]
+        with pytest.raises(ValueError, match="patient"):
+            session.set_step(state, "apply", bad)
+
+    def test_patient_report_failing_guardrail_blocks(self, state):
+        ready_for_apply(state)
+        bad = apply_output(patient=PATIENT_REPORT.replace("換句話說", "（HR 0.86）換句話說"))
+        with pytest.raises(GuardrailError, match="patient"):
+            session.set_step(state, "apply", bad)
+        assert state["steps"]["apply"]["status"] == "not_started"
