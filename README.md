@@ -25,6 +25,9 @@ ebm-agent/
 │   ├── 4_apply.md          # 個人化絕對效果；醫師版 clinician.md 與病人版 patient.md 兩份報告、各自過護欄
 │   ├── 5_assess.md         # 流程自評、交付前複驗、知識庫寫入（TTL）
 │   └── checklists/         # rob2 / quadas2 / quips / robins / amstar2
+├── agent/                  # 唯一接觸 LLM 的地方（非確定性）
+│   ├── llm_adapter.py      # prompt in → text out；Anthropic / OpenAI 相容（含 Ollama、vLLM）/ Gemini；PHI 外送護欄
+│   └── runner.py           # 自動跑 ask、acquire 至中斷點；初篩 map-reduce，ID 由程式填、不經 LLM
 ├── tools/                  # 確定性 CLI（stdout JSON、stderr log、exit 0/1/2/3）
 │   ├── pubmed_client.py    # E-utilities：search / fetch（abstract only，預留全文介面）
 │   ├── ctgov_client.py     # ClinicalTrials.gov API v2：get / search（含結果與關聯 PMID）
@@ -99,10 +102,24 @@ uv run tools/session.py set-step appraise < appraise.json       # 佐證逐字�
 uv run tools/verify_output.py report.md                         # 護欄：失敗即 exit 3
 ```
 
+以 LLM 自動跑到中斷點（在 `.env` 設定 `EBM_LLM_PROVIDER` 等，見 `.env.example`）：
+
+```bash
+uv run tools/session.py init < question.txt
+uv run agent/runner.py ask                                      # 🛑 停在 ask 中斷點
+uv run tools/session.py approve ask --by "Dr. X"
+uv run agent/runner.py acquire --retmax 50 --max-screen 30      # 🛑 停在 acquire 中斷點
+uv run tools/session.py approve acquire --by "Dr. X"
+```
+
 ## 5. 尚未完成 (Roadmap)
 
-- **LLM adapter 層**：目前 workflows 由人或任何 Agent 照 SOP 呼叫 tools；統一的「prompt in → text out」adapter 與自動 runner 尚未建立。
+- ✅ `[已實作 2026-12-07]` **LLM adapter 層**：`agent/llm_adapter.py`（純標準函式庫，不用廠商 SDK）。
+  送往非本機端點前整段 prompt 再過 `phi_scrubber`，命中即 exit 3、不外送。
+- 🟡 **自動 runner**：`agent/runner.py` 已涵蓋 `ask`、`acquire`（含 PubMed／CT.gov 檢索與 NCT 連結）；
+  `appraise` / `apply` / `assess` 仍依 SOP 由人或外部 Agent 執行。Scopus 補漏尚未接入 runner。
 - **全文**：`pubmed_client.fetch_fulltext` 已預留，第二階段接 PMC OA XML。
-- **Map-Reduce token 控制**：SOP 已規定一次一篇，尚無程式化的批次與摘要壓縮。
+- 🟡 **Map-Reduce token 控制**：`acquire` 初篩已程式化（一次一篇 map、程式 reduce、`--max-screen` 上限）；
+  `appraise` 的逐篇評讀與摘要壓縮尚未程式化。
 - **evals runner**：`score_case.py` 可評分單一 session，尚無「跑完全部 case」的批次 harness。
 - **Local REST API**：CLI 核心已是純函式，REST 為薄包裝，待 EMR 整合需求確定後實作。

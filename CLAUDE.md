@@ -11,7 +11,7 @@
 ## 架構硬規則
 
 1. **平台無關**：業務邏輯（`workflows/`、`tools/`、`memory/`）不得 import 任何 LLM 廠商 SDK
-   （`anthropic`、`openai`、`google.generativeai`…）。LLM 呼叫只能經由單一 adapter 層（待建立），
+   （`anthropic`、`openai`、`google.generativeai`…）。LLM 呼叫只能經由單一 adapter 層（`agent/llm_adapter.py`），
    其餘程式碼看到的只是「prompt in → text out」。
 2. **確定性的事不給 LLM 做**：
    - 數值（ARR、RRR、NNT/NNH、OR/RR、95% CI、敏感度/特異度、LR、post-test probability）→ `tools/stats_calc.py`
