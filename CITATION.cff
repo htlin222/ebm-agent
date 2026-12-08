@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "EBM Agent: an auditable evidence-based medicine 5A research assistant"
+type: software
+authors:
+  - family-names: Lin
+    given-names: Hsieh-Ting
+version: 0.1.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/htlin222/ebm-agent"
+abstract: >-
+  An evidence-based medicine research assistant following the 5A cycle
+  (Ask, Acquire, Appraise, Apply, Assess). Deterministic tools handle
+  statistics, PubMed / ClinicalTrials.gov retrieval and PHI scrubbing;
+  plain-text workflows produce auditable Markdown / JSON, with code-level
+  anti-hallucination guardrails that verify every PMID and number.
+keywords:
+  - evidence-based medicine
+  - clinical decision support
+  - PubMed
+  - LLM agent
