@@ -67,6 +67,24 @@ def http_get(
         raise ExternalServiceError(f"無法連線 {url}: {e}") from e
 
 
+HttpPost = Callable[[str, dict[str, str], bytes], bytes]
+
+
+def http_post(url: str, headers: dict[str, str], body: bytes, timeout: float = 300.0) -> bytes:
+    """POST；錯誤訊息附回應前 300 字（供除錯），不含請求 headers（可能含金鑰）。"""
+    req = urllib.request.Request(
+        url, data=body, method="POST", headers={"User-Agent": USER_AGENT, **headers}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read()[:300].decode("utf-8", "replace")
+        raise ExternalServiceError(f"HTTP {e.code} from {url}: {detail}") from e
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise ExternalServiceError(f"無法連線 {url}: {e}") from e
+
+
 class RateLimiter:
     """最小間隔節流（thread-safe）。NCBI：無 key 3 req/s、有 key 10 req/s。"""
 
