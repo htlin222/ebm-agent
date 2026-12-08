@@ -123,3 +123,19 @@ uv run tools/session.py approve acquire --by "Dr. X"
   `appraise` 的逐篇評讀與摘要壓縮尚未程式化。
 - **evals runner**：`score_case.py` 可評分單一 session，尚無「跑完全部 case」的批次 harness。
 - **Local REST API**：CLI 核心已是純函式，REST 為薄包裝，待 EMR 整合需求確定後實作。
+
+## 6. 授權與引用
+
+- **授權**：[MIT License](LICENSE)。本工具為研究輔助用途，輸出不構成醫療建議，臨床決策責任仍在醫師。
+- **引用**：若在研究或發表中使用本專案，請依 [`CITATION.cff`](CITATION.cff) 引用
+  （GitHub 頁面右側「Cite this repository」可直接產生 APA／BibTeX）。
+
+```bibtex
+@software{lin_ebm_agent_2026,
+  author  = {Lin, Hsieh-Ting},
+  title   = {EBM Agent: an auditable evidence-based medicine 5A research assistant},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/htlin222/ebm-agent}
+}
+```
